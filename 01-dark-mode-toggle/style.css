@@ -28,3 +28,14 @@ button{
 button:hover{
     transform:scale(1.05);
 }
+
+.dark{
+    background: #121212;
+    color: white;
+}
+
+.dark button{
+    background: white;
+    color: black;
+}
+
