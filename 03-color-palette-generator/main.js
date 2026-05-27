@@ -1,6 +1,7 @@
 const formatSelect=document.getElementById('format');
 const toneSelect=document.getElementById('tone');
 const button=document.getElementById('generateBtn');
+const palette=document.getElementById('palette');
 
 function randomRGB(tone){
     let min=0;
@@ -34,12 +35,29 @@ function rgbTOhex(r,g,b){
 
 
 function generatePalette(){
-    if(formatSelect.value === "hex"){
-        // todo: rgb to hex
-        
-    }
-    else{
-        // todo:rgb
+
+    palette.innerHTML="";
+
+    for(let i=0;i<5;i++){
+        const{r,g,b}=randomRGB(toneSelect.value);
+
+        let color;
+
+        if(formatSelect==='hex'){
+            color=rgbTOhex(r,g,b)
+        }
+        else{
+            color=`rgb(${r}, ${g}, ${b})`
+        }
+
+        const div = document.createElement('div');
+        div.classList.add('color');
+
+        div.style.background=`rgb(${r}, ${g}, ${b})`
+        div.textContent=color;
+
+        palette.appendChild(div);
+
     }
 
 }
