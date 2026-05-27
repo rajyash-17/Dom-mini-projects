@@ -18,10 +18,33 @@ addBtn.addEventListener('click',()=>{
     delBtn.addEventListener('click',()=>{
         li.remove();
     })
-
-
     li.appendChild(delBtn)
     list.appendChild(li);
+
+    li.addEventListener('dblclick',()=>{
+        const oldText=li.firstChild.textContent;
+
+        let editInput=document.createElement('input');
+
+        editInput.type="text";
+
+        editInput.value=oldText;
+
+        li.firstChild.textContent="";
+
+        li.prepend(editInput);
+
+        editInput.focus();
+
+        editInput.addEventListener("blur",()=>{
+
+            li.firstChild.remove();
+
+            li.prepend(document.createTextNode(editInput.value));
+        });
+
+
+    })
 
     input.value=""
 
