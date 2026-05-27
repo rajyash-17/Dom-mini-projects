@@ -8,7 +8,7 @@ function generatePalette(){
         
     }
     else{
-        // todo: rgb
+        // todo:rgb
     }
 
 }
